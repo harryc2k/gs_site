@@ -1,0 +1,35 @@
+import type { Metadata } from 'next'
+import { DM_Sans, DM_Serif_Display } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import './globals.css'
+
+const dmSans = DM_Sans({ 
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+});
+
+const dmSerif = DM_Serif_Display({ 
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-dm-serif",
+});
+
+export const metadata: Metadata = {
+  title: 'German Seekho | German Language Tutoring',
+  description: 'Learn German with personalised online tutoring. From beginner to advanced, achieve fluency with engaging 1-on-1 lessons.',
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en">
+      <body className={`${dmSans.variable} ${dmSerif.variable} font-sans antialiased`}>
+        {children}
+        {process.env.NODE_ENV === 'production' && <Analytics />}
+      </body>
+    </html>
+  )
+}
